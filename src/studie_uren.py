@@ -1,6 +1,7 @@
 import json
 import os
 
+# laad alle studie-uren uit het JSON bestand
 def laad_uren():
     if os.path.exists("data/studie_uren.json"):
         bestand = open("data/studie_uren.json", "r")
@@ -30,10 +31,12 @@ def voeg_uren_toe(studie_uren_dict):
     
     try:
         uren = float(hoeveel)
+        # check op negatieve waarden
         if uren < 0:
             print("Je kunt geen negatieve uren invoeren")
             return
         
+        # tel op bij bestaande uren of maak nieuwe aan
         if vak in studie_uren_dict:
             oude_uren = studie_uren_dict[vak]
             nieuwe_uren = oude_uren + uren

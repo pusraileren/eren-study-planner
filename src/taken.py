@@ -1,6 +1,7 @@
 import json
 import os
 
+# laad alle taken uit het JSON bestand
 def laad_taken():
     
     if os.path.exists("data/taken.json"):
@@ -20,6 +21,7 @@ def sla_taken_op(taken_lijst):
     with open("data/taken.json", "w") as bestand:
         json.dump(taken_lijst, bestand)
 
+# voeg een nieuwe taak toe aan de lijst
 def voeg_taak_toe(taken_lijst):
     print()
     print("Taak toevoegen")
@@ -27,6 +29,7 @@ def voeg_taak_toe(taken_lijst):
     wat = input("Wat moet je doen? ")
     wanneer = input("Wanneer is de deadline? ")
     
+    # check of alle velden zijn ingevuld
     if vak_naam.strip() == "" or wat.strip() == "" or wanneer.strip() == "":
         print("Vul alles in!")
         return
